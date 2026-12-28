@@ -6,16 +6,16 @@ import { C, TOP_Y } from './sim/config.js';
 import { buildNodes, findPath } from './sim/bot.js';
 // act 對應按鍵；key 由介面依裝置換
 export const P = {
-  look: { t: '把畫面中央對準亮光', act: 'look' }, face: { t: '把畫面轉向葉子標記', act: 'look' }, move: { t: '往亮光走近一點', act: 'move' }, hook: { t: '圈套住亮光了，按住不放', act: 'hook' },
-  swing: { t: '別放開，往前盪', act: 'move' }, release: { t: '往上盪了，放開！', act: 'release' }, again: { t: '在空中鉤住下一個亮光', act: 'hook' },
-  reel: { t: '按著繩子，再按住收繩往上', act: 'reel' }, kick: { t: '蹬開樹幹', act: 'jump' }, let: { t: '到了，放開繩子', act: 'release' }, up: { t: '按住收繩，爬回上面', act: 'reel' }, drop: { t: '跳開，換個地方鉤', act: 'jump' },
-  free: { t: '繩子卡住了，放開重來', act: 'release' },
-  mother: { t: '走到母樹旁，喚醒它', act: 'move' }, plant: { t: '走進光環，種下種子', act: 'move' },
-  rail: { t: '按住收繩，沿導軌滑上去', act: 'reel' }, tree: { t: '躲到樹下，白條會退', act: 'move' }, stay: { t: '躲好了，等白條退掉', act: null },
-  pod: { t: '貨艙可以搭：鉤住它，收繩站上去', act: null },
-  hide: { t: '白條滿了會被趕下去；樹下、枝葉裡看不見你', act: null }, dead: { t: '灰白的枯枝會斷，快換一根', act: null }, wake: { t: '母樹醒了，森林長上塔；繼續跟著亮光', act: null },
+  look: { t: '화면 중앙을 빛에 맞추세요', act: 'look' }, face: { t: '화면을 잎 표시 쪽으로 돌리세요', act: 'look' }, move: { t: '빛 쪽으로 조금 가까이', act: 'move' }, hook: { t: '빛에 조준이 걸렸어요. 누르고 있으세요', act: 'hook' },
+  swing: { t: '놓지 말고 앞으로 그네타세요', act: 'move' }, release: { t: '올라갔어요, 놓으세요!', act: 'release' }, again: { t: '공중에서 다음 빛을 거세요', act: 'hook' },
+  reel: { t: '줄을 건 채로 당기기를 눌러 올라가세요', act: 'reel' }, kick: { t: '나무줄기를 차고 나가세요', act: 'jump' }, let: { t: '도착했어요, 줄을 놓으세요', act: 'release' }, up: { t: '당기기를 눌러 위로 올라가세요', act: 'reel' }, drop: { t: '뛰어 나가 다른 곳에 거세요', act: 'jump' },
+  free: { t: '줄이 걸렸어요. 놓고 다시 하세요', act: 'release' },
+  mother: { t: '모수 옆으로 가서 깨우세요', act: 'move' }, plant: { t: '빛 고리 안으로 들어가 씨앗을 심으세요', act: 'move' },
+  rail: { t: '당기기를 눌러 레일을 타고 올라가세요', act: 'reel' }, tree: { t: '나무 아래로 숨으면 경계가 풀려요', act: 'move' }, stay: { t: '숨었어요. 경계가 풀릴 때까지 기다리세요', act: null },
+  pod: { t: '화물 포드에 탈 수 있어요: 걸고 당겨 올라가세요', act: null },
+  hide: { t: '경계가 가득 차면 끌려갑니다. 나무 아래·잎 속에서는 보이지 않아요', act: null }, dead: { t: '회백색 마른 가지는 부러집니다. 빨리 옮기세요', act: null }, wake: { t: '모수가 깨어나 숲이 탑을 타고 자랍니다. 계속 빛을 따라가세요', act: null },
 };
-const WHY = { slip: '塔的陶瓷太滑，要鉤導軌、圓環或支臂', far: '太遠了，繩子只有 50 公尺', blocked: '中間被擋住了，換個角度', none: '那裡沒有可以鉤的東西', reel: '要先鉤住，才能收繩', heavy: '盪得太快，收不動；別推方向，會慢下來', jam: '繩子繞住枝幹了，放開再鉤', end: '繩子收到底了，放開再鉤高一點', jump: '人在空中沒有地方可以蹬，先鉤住', edge: '霧太濃走不出去，回頭往塔走', cut: '巡檢機剪斷了繩子', grab: '被巡檢機送下去了', blow: '被巡檢機吹開了', break: '枝條斷了', rescue: '繩子自動接住你了，對準下一個再鉤', back: '種子把你帶回上一棵母樹', home: '種子把你帶回剛才的落腳處' };
+const WHY = { slip: '탑의 도자기는 미끄러워요. 레일·고리·지지대에 거세요', far: '너무 멉니다. 줄은 50m까지예요', blocked: '중간이 가려졌어요. 각도를 바꾸세요', none: '거기엔 걸 대상이 없어요', reel: '먼저 걸어야 당길 수 있어요', heavy: '너무 빨리 흔들려 당길 수 없어요. 방향을 밀지 마세요', jam: '줄이 가지에 감겼어요. 놓고 다시 거세요', end: '줄을 끝까지 당겼어요. 놓고 더 높이 거세요', jump: '공중에서는 딛을 곳이 없어요. 먼저 거세요', edge: '안개가 짙어 나갈 수 없어요. 탑 쪽으로 돌아가세요', cut: '순찰기가 줄을 끊었어요', grab: '순찰기에 끌려 내려갔어요', blow: '순찰기 바람에 밀려났어요', break: '가지가 부러졌어요', rescue: '줄이 자동으로 붙잡았어요. 다음 빛을 겨냥하세요', back: '씨앗이 이전 모수로 데려갔어요', home: '씨앗이 방금 있던 자리로 데려갔어요' };
 export class Guide {
   constructor(sim) { this.sim = sim; this.on = true; this.nodes = null; this.reset(); }
   reset() { this.t = 0; this.prompt = null; this.light = null; this.goal = null; this.why = null; this.path = null; this.nextPlan = 0; this.done = {}; this.count = {}; this.swings = 0; this.lesson = 0; this.bad = new Map(); this.bestD = 1e9; this.stuck = 0; this.note = null; this.noted = {}; this.told = {}; this.hotT = 0; this.shot = null; this.hid = null; this.nextHide = 0; this.pt = 0; this.wasAt = false; this.reelT = 0; this.shown = []; this.progress = { y: 0, woke: 0 }; }
@@ -24,9 +24,9 @@ export class Guide {
   tell(id, sec = 4.5) { if (this.noted[id]) return; this.noted[id] = 1; this.note = { id, until: this.t + sec }; }
   // 為什麼沒鉤到
   missWhy(dir) { const S = this.sim, r0 = C.range, o = v(S.p.x, S.p.y + 0.7, S.p.z); const los = S.los; S.los = () => true; const c = S.pick(dir, C.aimCone); S.los = los; if (c) return 'blocked'; if (S.hitTower(o, dir, r0)) return 'slip'; C.range = 95; const f = S.pick(dir, 0.16); C.range = r0; return f ? 'far' : S.hitTower(o, dir, 120) ? 'far' : 'none'; }
-  goalNow() { const S = this.sim, w = S.world, hd = this.hideAt(); if (hd) return hd; const m = w.mothers.find(m => !m.woke && m.pos.y > S.p.y - 45); return m ? { p: m.pos, m, label: '母樹' } : { p: v(w.plant.x, w.plant.y + 1, w.plant.z), end: true, label: '塔頂' }; }
+  goalNow() { const S = this.sim, w = S.world, hd = this.hideAt(); if (hd) return hd; const m = w.mothers.find(m => !m.woke && m.pos.y > S.p.y - 45); return m ? { p: m.pos, m, label: '모수' } : { p: v(w.plant.x, w.plant.y + 1, w.plant.z), end: true, label: '탑 꼭대기' }; }
   // 警報時：腳下這座苗圃的樹下就是最近的藏身處
-  hideAt() { const S = this.sim, p = S.p, w = S.world; if (this.hid) { if (S.exposure > 0.3 && this.t - this.hid.at < 9 && S.mode === 'ground' && dist(p, this.hid.p) < 26) return this.hid; this.hid = null; this.path = null; this.nextHide = this.t + 6; } if (!(S.drones.alarm || S.exposure > 0.8) || S.mode !== 'ground' || this.t < (this.nextHide || 0) || S.cover > 0.55) return null; const f = S.floor && S.floor.ref; if (!f || w.plats[f.id] !== f) return null; let b = null; for (const t of w.trees) if (t.plat === f.id) { const d = Math.hypot(t.x - p.x, t.z - p.z); if (!b || d < b.d) b = { d, t }; } if (!b) return null; this.path = null; return this.hid = { p: v(b.t.x, b.t.y + 1.3, b.t.z), hide: true, label: '樹下', at: this.t }; }
+  hideAt() { const S = this.sim, p = S.p, w = S.world; if (this.hid) { if (S.exposure > 0.3 && this.t - this.hid.at < 9 && S.mode === 'ground' && dist(p, this.hid.p) < 26) return this.hid; this.hid = null; this.path = null; this.nextHide = this.t + 6; } if (!(S.drones.alarm || S.exposure > 0.8) || S.mode !== 'ground' || this.t < (this.nextHide || 0) || S.cover > 0.55) return null; const f = S.floor && S.floor.ref; if (!f || w.plats[f.id] !== f) return null; let b = null; for (const t of w.trees) if (t.plat === f.id) { const d = Math.hypot(t.x - p.x, t.z - p.z); if (!b || d < b.d) b = { d, t }; } if (!b) return null; this.path = null; return this.hid = { p: v(b.t.x, b.t.y + 1.3, b.t.z), hide: true, label: '나무 아래', at: this.t }; }
   events(evs) { const S = this.sim; for (const e of evs) { const k = e.type; if (k === 'miss' || k === 'slip') this.say(this.missWhy(e.dir)); else if (k === 'break' && this.wasAt) this.say('break'); else if (WHY[k]) this.say(k, 3); if (k === 'attach' && e.kind === KIND.DEAD) this.tell('dead', 3); if (k === 'notice') this.tell('hide', 5); if (k === 'wake') { this.path = null; this.light = null; this.tell('wake', 7); }
       if (k === 'release' && this.prompt && this.prompt.id === 'free') { this.path = null; this.nextPlan = this.t + 0.4; this.stuck = 0; } if (k === 'back' || k === 'home' || k === 'respawn') { this.path = null; this.light = null; } if (k === 'release' || k === 'mantle') this.did(k === 'mantle' ? 'reel' : 'release'); if (k === 'attach') { this.stuck = 0; this.bestD = 1e9; this.did('hook'); if (this.lesson === 0) { this.swings++; if (this.swings > 1) this.did('again'); } } if (k === 'kick') this.did('kick'); if (k === 'arrive') { this.did('reel'); this.lastMantle = this.t; } if (k === 'mantle' || k === 'perch' || k === 'land') this.nextPlan = Math.min(this.nextPlan, this.t + 0.2); } }
   did(id) { this.count[id] = (this.count[id] || 0) + 1; }
