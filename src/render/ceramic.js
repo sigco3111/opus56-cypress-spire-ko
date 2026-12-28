@@ -56,9 +56,9 @@ const STRUT = /* glsl */`{ float L=vColor.r*400., fx=vColor.g*2.-1., fz=vColor.b
     vec2 bp=vec2(min(ml,7.-ml)-.24,(abs(fx)-.3)*1.7); bp.y-=.42*floor(bp.y/.42+.5); float b=(1.-smoothstep(.035,.035+f,length(bp)))*(1.-smoothstep(.04,.09,f)); gD=max(gD,b*.8); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.47,.345,.27),vec3(.6,.46,.36),tf(vWP*vec3(1.3,.5,1.3))),i1); gRaw=i1; gGl=i1*.4; }`;
 export function labelAtlas() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 512); x.textBaseline = 'middle';
-  const t = ['檢修口 甲三', '散熱面 請勿遮蓋', '外殼 07‧32', '!踏步 限重 240 公斤', '排水 丙二', '!此面勿敲擊', '陶瓷板 1.18 噸', '導軌檢查 每 90 日', '壓差閥 手動', '外殼 11‧08', '!高空作業 請扣雙鉤', '電纜槽 乙', '苗圃供水', '外殼 19‧26', '!開啟前先洩壓', '接地點'];
+  const t = ['점검구 갑3', '방열면 덮지 말 것', '외피 07·32', '!발판 하중 240kg', '배수 병2', '!두드리지 말 것', '도자기판 1.18톤', '레일 점검 90일', '차압 밸브 수동', '외피 11·08', '!고소 작업 이중 걸이', '전선로 을', '묘포 급수', '외피 19·26', '!열기 전 압력 빼기', '접지점'];
   for (let i = 0; i < 32; i++) { let s = t[i % 16]; const warn = s[0] === '!', cx = i % 4 * 256, cy = (i / 4 | 0) * 64; if (warn) s = s.slice(1); x.fillStyle = warn ? '#0f0' : '#f00'; if (warn) { x.beginPath(); x.moveTo(cx + 12, cy + 48); x.lineTo(cx + 46, cy + 48); x.lineTo(cx + 29, cy + 16); x.closePath(); x.lineWidth = 4; x.strokeStyle = '#0f0'; x.stroke(); x.fillRect(cx + 27, cy + 28, 4, 10); x.fillRect(cx + 27, cy + 41, 4, 4); } else { x.fillRect(cx + 12, cy + 14, 6, 36); x.fillRect(cx + 22, cy + 14, 2, 36); }
-    let z = 30; x.font = `600 ${z}px "Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif`; const w = x.measureText(s).width, o = warn ? 54 : 34; if (w > 246 - o) { z = z * (246 - o) / w | 0; x.font = x.font.replace(/\d+px/, z + 'px'); } x.fillText(s, cx + o, cy + 33); }
+    let z = 30; x.font = `600 ${z}px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif`; const w = x.measureText(s).width, o = warn ? 54 : 34; if (w > 246 - o) { z = z * (246 - o) / w | 0; x.font = x.font.replace(/\d+px/, z + 'px'); } x.fillText(s, cx + o, cy + 33); }
   const T = new THREE.CanvasTexture(c); T.anisotropy = 8; T.flipY = false; return T;
 }
 // 金屬：拉絲、手摸過的亮痕、導軌翼緣上每公尺一道刻度
